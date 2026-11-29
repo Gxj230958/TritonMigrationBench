@@ -38,7 +38,7 @@ jobs:
         run: python scripts/provenance/verify_version_matrix.py
 
       - name: Build NPU runner image
-        run: docker build -f docker/Dockerfile.npu -t tab-npu:verified .
+        run: docker build -f docker/Dockerfile.npu -t tmb-npu:verified .
 
       - name: Sandbox unpack + manifest hash verify
         run: |
@@ -48,8 +48,8 @@ jobs:
             --tmpfs /tmp:rw,size=256m \
             -v "${{ github.workspace }}:/workspace:ro" \
             -v "${{ github.workspace }}/verified_state:/runner_state:rw" \
-            tab-npu:verified \
-            tab validate-submission "${{ inputs.submission_artifact }}" \
+            tmb-npu:verified \
+            tmb validate-submission "${{ inputs.submission_artifact }}" \
               --out /runner_state/manifest_validation.json
 
       - name: Static check (AST denylist + import allowlist)
@@ -57,8 +57,8 @@ jobs:
           docker run --rm --network=none --read-only \
             -v "${{ github.workspace }}:/workspace:ro" \
             -v "${{ github.workspace }}/verified_state:/runner_state:rw" \
-            tab-npu:verified \
-            tab static-check \
+            tmb-npu:verified \
+            tmb static-check \
               --submission "${{ inputs.submission_artifact }}" \
               --out /runner_state/static_report.json
 
@@ -73,8 +73,8 @@ jobs:
             --device=/dev/hisi_hdc \
             -v /usr/local/Ascend/driver:/usr/local/Ascend/driver:ro \
             -v "${{ github.workspace }}/verified_state:/runner_state:rw" \
-            tab-npu:verified \
-            tab run-suite \
+            tmb-npu:verified \
+            tmb run-suite \
               --backend npu \
               --mode verified \
               --submission "${{ inputs.submission_artifact }}" \
@@ -86,8 +86,8 @@ jobs:
             --device=/dev/davinci0 \
             -v "${{ github.workspace }}/verified_state:/runner_state:rw" \
             -v "${{ secrets.HIDDEN_SET_VOLUME }}:/hidden:ro" \
-            tab-npu:verified \
-            tab run-suite \
+            tmb-npu:verified \
+            tmb run-suite \
               --backend npu \
               --mode verified \
               --shapes-overlay /hidden \
@@ -97,8 +97,8 @@ jobs:
         run: |
           docker run --rm \
             -v "${{ github.workspace }}/verified_state:/runner_state:rw" \
-            tab-npu:verified \
-            tab analyze \
+            tmb-npu:verified \
+            tmb analyze \
               --verified-results /runner_state/verified_results.json \
               --hidden-results /runner_state/hidden_results.json \
               --submitter "${{ inputs.submitter_id }}" \

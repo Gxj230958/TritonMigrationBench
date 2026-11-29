@@ -1,4 +1,4 @@
-# Release boundary rules for triton-ascend-bench.
+# Release boundary rules for triton-migration-bench.
 #
 # `export-ignore` removes the path from `git archive` output (release
 # tarball). The bench release artifact MUST NOT contain INTERNAL
@@ -20,7 +20,7 @@ tab_automation/**                                  export-ignore
 scripts/loop/                                    export-ignore
 scripts/loop/**                                    export-ignore
 # INTERNAL dev-only helper scripts (corpus authoring / diagnostics / full
-# regression driver) -- not part of the public `tab` surface
+# regression driver) -- not part of the public `tmb` surface
 scripts/internal/                                export-ignore
 scripts/internal/**                                export-ignore
 

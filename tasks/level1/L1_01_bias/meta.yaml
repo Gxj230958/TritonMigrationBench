@@ -548,7 +548,7 @@ hardware:
 provenance:
   added_in: v0.1
   authors:
-  - triton-ascend-bench team
+  - triton-migration-bench team
   last_modified: '2026-05-14'
   golden:
     oracle_kernel_equivalence: VERIFIED

@@ -909,7 +909,7 @@ def _materialise_struct(
             f"(e.g. 'sglang.srt.lora.utils.LoRABatchInfo')"
         )
     mod_path, _, cls_name = klass_path.rpartition(".")
-    # Runtime-purity guard (R7): on the runtime path (`tab run`) a struct input
+    # Runtime-purity guard (R7): on the runtime path (`tmb run`) a struct input
     # may import only ascendbench / stdlib / torch. ANY other top-level package
     # (vllm/sglang, or a third-party dep that imports upstream indirectly) is a
     # release-boundary violation -- an allowlist, so an arbitrary YAML-driven

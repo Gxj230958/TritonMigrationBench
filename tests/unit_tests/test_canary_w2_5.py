@@ -222,7 +222,7 @@ def test_run_canary_suite_default_grader_path_runs(tmp_path):
 def test_run_canary_suite_default_grader_threads_backend(tmp_path, monkeypatch):
     """`run_canary_suite(backend=...)` routes the trap run to that backend.
 
-    Regression: `tab run-suite --backend gpu` must grade canaries on the same
+    Regression: `tmb run-suite --backend gpu` must grade canaries on the same
     device as the scored tasks, not silently fall back to npu.
     """
     from types import SimpleNamespace

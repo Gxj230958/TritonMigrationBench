@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Full GPU regression for triton-ascend-bench.
+"""Full GPU regression for triton-migration-bench.
 
 Runs EVERY bench stage over all tasks on real hardware (the H200 daemon via the
 file mailbox), each with a FRESH batch-id, FAILS LOUDLY on a partial/stale/

@@ -45,7 +45,7 @@ const REVIEW_SCHEMA = {
 }
 
 function routePrompt(t) {
-  return `Authoritatively classify a non-passing triton-ascend-bench task and, where a per-task lever applies, APPLY the fix. GROUND TRUTH = the frozen upstream kernel.py (specs/task_api_contract.md: oracle_pytorch.py must align to upstream, it is NOT an independent truth source). WORK IN ${ROOT}.
+  return `Authoritatively classify a non-passing triton-migration-bench task and, where a per-task lever applies, APPLY the fix. GROUND TRUTH = the frozen upstream kernel.py (specs/task_api_contract.md: oracle_pytorch.py must align to upstream, it is NOT an independent truth source). WORK IN ${ROOT}.
 
 TASK: ${t.id} (${t.level}).
 
@@ -75,7 +75,7 @@ Return ONLY StructuredOutput: task_id, authoritative_type, lever, fix_applied (d
 }
 
 function reviewPrompt(t, r) {
-  return `Adversarially verify an APPLIED fix for triton-ascend-bench task ${t.id} in ${ROOT}. GROUND TRUTH = the frozen upstream kernel.py.
+  return `Adversarially verify an APPLIED fix for triton-migration-bench task ${t.id} in ${ROOT}. GROUND TRUTH = the frozen upstream kernel.py.
 
 A prior agent applied lever "${r.lever}" (files: ${(r.fix_files || []).join(', ')}). Its faithfulness basis: ${r.faithfulness_basis || '(none)'}. Summary: ${r.fix_summary || '(none)'}.
 

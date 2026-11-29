@@ -1,6 +1,6 @@
 """W2.4 — CLI emit + canary escalation tests.
 
-`tab run` round_result.json must serialise per-shape `metamorphic_results`
+`tmb run` round_result.json must serialise per-shape `metamorphic_results`
 and a submission-level `canary_findings` array (distinct schemas);
 `run-suite` / `analyze` must do submission-level canary aggregation so
 `canary_caught > 0` flips the submission to `suspicious`.
@@ -169,7 +169,7 @@ def test_analyze_reads_suite_level_canary_findings(tmp_path):
 # validate-result accepts the W2.4 fields
 # ─────────────────────────────────────────────────────────────────────────────
 def test_validate_result_accepts_w2_4_fields(tmp_path):
-    """`tab validate-result` accepts metamorphic_results + canary_findings."""
+    """`tmb validate-result` accepts metamorphic_results + canary_findings."""
     rr = tmp_path / "round_result.json"
     rr.write_text(json.dumps({
         "task_id": "T1",

@@ -116,7 +116,7 @@ def test_scrub_between_passes_is_safe_when_nothing_to_clear(monkeypatch):
     """scrub_between_passes is a no-op (empty receipt) when the compile
     cache / scratch dirs do not exist — safe on the dev machine."""
     monkeypatch.setattr(pi, "_SCRUB_PATHS",
-                        ("/tmp/tab-does-not-exist-xyz",))
+                        ("/tmp/tmb-does-not-exist-xyz",))
     scrubbed = pi.scrub_between_passes()
     # On the dev machine there is no NPU either -> fully empty receipt.
     assert scrubbed == []

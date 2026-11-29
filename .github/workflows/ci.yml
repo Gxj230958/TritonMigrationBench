@@ -35,10 +35,10 @@ jobs:
           # One official input plus its construction temporaries peaks at 25 GiB.
           # Keep the full shapes on the standard hosted runner.
           df -h "$RUNNER_TEMP"
-          sudo fallocate -l 16G "$RUNNER_TEMP/tab-ci.swap"
-          sudo chmod 600 "$RUNNER_TEMP/tab-ci.swap"
-          sudo mkswap "$RUNNER_TEMP/tab-ci.swap"
-          sudo swapon "$RUNNER_TEMP/tab-ci.swap"
+          sudo fallocate -l 16G "$RUNNER_TEMP/tmb-ci.swap"
+          sudo chmod 600 "$RUNNER_TEMP/tmb-ci.swap"
+          sudo mkswap "$RUNNER_TEMP/tmb-ci.swap"
+          sudo swapon "$RUNNER_TEMP/tmb-ci.swap"
           free -h
 
       - name: Install dependencies (CPU-only)
@@ -235,11 +235,11 @@ jobs:
         # Dockerfile.gpu has no default BASE_IMAGE. The self-hosted GPU
         # runner must define a TAB_GPU_BASE_IMAGE repository variable
         # pointing at an image with torch>=2.9 / triton>=3.5 / CUDA 12.6.
-        run: docker build -f docker/Dockerfile.gpu --build-arg BASE_IMAGE=${{ vars.TAB_GPU_BASE_IMAGE }} -t tab-gpu:ci .
+        run: docker build -f docker/Dockerfile.gpu --build-arg BASE_IMAGE=${{ vars.TAB_GPU_BASE_IMAGE }} -t tmb-gpu:ci .
       - name: Run 5-task PoC smoke
         run: |
-          docker run --rm --gpus all -v $(pwd)/results:/workspace/results tab-gpu:ci \
-            tab run-suite --level 1 --solutions-root /workspace/solutions \
+          docker run --rm --gpus all -v $(pwd)/results:/workspace/results tmb-gpu:ci \
+            tmb run-suite --level 1 --solutions-root /workspace/solutions \
             --backend gpu --out /workspace/results/h100_gpu_triton/ci_smoke.json
 
   # NPU verified runner is intentionally NOT in standard CI —

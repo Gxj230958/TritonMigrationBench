@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# run_all.sh -- master orchestrator for the triton-ascend-bench GPU pipeline.
+# run_all.sh -- master orchestrator for the triton-migration-bench GPU pipeline.
 #
 # Runs every GPU-host release-readiness step in dependency order. Each
 # step is also independently runnable; this just sequences them and
@@ -65,7 +65,7 @@ GATE_RED=0      # 1 iff step 40 (release gate) finished red
 
 printf '\n%s########################################################%s\n' \
     "${_C_BLD}" "${_C_RST}"
-printf '%s# triton-ascend-bench GPU pipeline -- run_all.sh%s\n' \
+printf '%s# triton-migration-bench GPU pipeline -- run_all.sh%s\n' \
     "${_C_BLD}" "${_C_RST}"
 printf '%s#   repo : %s%s\n' "${_C_BLD}" "${REPO_ROOT}" "${_C_RST}"
 printf '%s#   from : step %s%s\n' "${_C_BLD}" "${FROM_STEP}" "${_C_RST}"

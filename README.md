@@ -1,4 +1,4 @@
-# Heterogeneous Triton Benchmark (HTB)
+# TritonMigrationBench (TMB)
 
 A benchmark suite designed to evaluate the portability of production-grade GPU Triton kernels — extracted from vLLM and SGLang inference pipelines — across heterogeneous AI accelerator architectures. It systematically verifies functional correctness and measures performance parity when migrating kernels to a Triton-compatible NPU compiler runtime.
 
@@ -29,7 +29,7 @@ English | [中文](README.zh.md)
 
 ## Overview
 
-Heterogeneous Triton Benchmark evaluates a candidate `triton-ascend` (NPU) implementation
+TritonMigrationBench evaluates a candidate `triton-ascend` (NPU) implementation
 against the **GPU Triton reference** the kernel was extracted from, on two axes:
 **correctness** (graded now, on CPU) and **performance** (raw NPU latency,
 requires 910B hardware). The 101 tasks are real operators from vLLM / SGLang —
@@ -41,14 +41,14 @@ tolerance / ceiling policy.
 |---|---|---|---|
 | [KernelBench](https://github.com/ScalingIntelligence/KernelBench) | PyTorch module | CUDA | Can a model **generate** a kernel? |
 | [TritonBench](https://github.com/thunlp/TritonBench) | PyTorch op | Triton | Can a model **generate** a Triton kernel? |
-| **Heterogeneous Triton Benchmark** | **Production GPU Triton** (vLLM/SGLang) | **NPU triton-ascend (910B)** | Can a real kernel **migrate** without regression? |
+| **TritonMigrationBench** | **Production GPU Triton** (vLLM/SGLang) | **NPU triton-ascend (910B)** | Can a real kernel **migrate** without regression? |
 
 ## Motivation
 
 vLLM and SGLang already serve LLMs on H100 / A100 with mature, hand-tuned Triton
 kernels. Bringing that ecosystem to the Ascend 910B is a **porting** problem, not
 a creative one: the port must reproduce upstream numerical semantics exactly,
-and ideally match its performance envelope. HTB measures precisely that gap, with
+and ideally match its performance envelope. TMB measures precisely that gap, with
 upstream itself as the ground truth.
 
 ## Quick Start
@@ -60,26 +60,26 @@ upstream itself as the ground truth.
 Port a kernel and grade it locally (no GPU/NPU required for correctness):
 
 ```bash
-pip install triton-ascend-bench        # or: pip install -e . from a clone
+pip install triton-migration-bench        # or: pip install -e . from a clone
 
 # 1. Scaffold a solution directory for a task (task_id is positional).
-tab init-solution L1_12_rms_norm --out my_solutions/L1_12_rms_norm
+tmb init-solution L1_12_rms_norm --out my_solutions/L1_12_rms_norm
 
 # 2. Implement your NPU triton kernel in solution.py + a manifest.yaml
 #    (schema: ascendbench.manifest.SolutionManifest).
 
 # 3. Grade one task against the PyTorch oracle.
-tab run L1_12_rms_norm \
+tmb run L1_12_rms_norm \
     --solution my_solutions/L1_12_rms_norm/solution.py \
     --backend gpu --out round_result.json
 
 # 4. Grade the whole suite (one solution.py per task under the root).
-tab run-suite --solutions-root my_solutions --backend gpu --out suite_results.json
+tmb run-suite --solutions-root my_solutions --backend gpu --out suite_results.json
 
-# 5. Package + validate a submission. (`tab submit` POSTs to a leaderboard
+# 5. Package + validate a submission. (`tmb submit` POSTs to a leaderboard
 #    endpoint; the hosted submission service is roadmap — see Leaderboard.)
-tab package my_solutions/L1_12_rms_norm --out submission.tar.gz
-tab validate-submission submission.tar.gz
+tmb package my_solutions/L1_12_rms_norm --out submission.tar.gz
+tmb validate-submission submission.tar.gz
 ```
 
 The correctness grader needs no accelerator: a submission flows static-check →
@@ -112,7 +112,7 @@ Although the tasks are extracted from vLLM / SGLang, **the runtime imports
 neither.** A default install is 8 standard packages — `torch`, `triton`,
 `numpy`, `pyyaml`, `safetensors`, `click`, `rich`, `einops` (Python ≥ 3.10) —
 with none of vLLM / SGLang's heavy transitive stack. Importing `ascendbench` and
-running `tab run` pull zero `vllm` / `sglang`, enforced in CI by an import-deny
+running `tmb run` pull zero `vllm` / `sglang`, enforced in CI by an import-deny
 gate.
 
 | Role | Installs | vLLM / SGLang? |
@@ -201,7 +201,7 @@ Start by intent:
 
 ```bibtex
 @misc{tritonascendbench,
-  title  = {Heterogeneous Triton Benchmark: A Migration Benchmark for Porting Production
+  title  = {TritonMigrationBench: A Migration Benchmark for Porting Production
             GPU Triton Kernels to Ascend NPU},
   year   = {2026},
   note   = {https://github.com/sii-ai-infra/TritonAscendBench}

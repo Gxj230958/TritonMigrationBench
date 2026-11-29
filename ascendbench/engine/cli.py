@@ -1,6 +1,6 @@
-"""cli.py -- `tab` argparse entrypoint.
+"""cli.py -- `tmb` argparse entrypoint.
 
-Subcommands (all driven via `tab <subcommand> ...`):
+Subcommands (all driven via `tmb <subcommand> ...`):
     init-solution        scaffold an empty solution dir
     run                  evaluate one (task, solution) locally
     run-suite            evaluate many tasks
@@ -11,8 +11,8 @@ Subcommands (all driven via `tab <subcommand> ...`):
     static-check         run static_checker only on a submission
     analyze              compute final scores from verified-runner outputs
 
-Only `tab` is exposed in pyproject.toml [project.scripts]; sub-aliases were
-removed -- use `tab <subcommand>` everywhere instead.
+Only `tmb` is exposed in pyproject.toml [project.scripts]; sub-aliases were
+removed -- use `tmb <subcommand>` everywhere instead.
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ logger = logging.getLogger(__name__)
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(prog="tab", description=__doc__)
+    parser = argparse.ArgumentParser(prog="tmb", description=__doc__)
     parser.add_argument("--verbose", "-v", action="store_true")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
@@ -42,7 +42,7 @@ def main() -> int:
     p_run.add_argument("task_id")
     p_run.add_argument("--solution", required=True)
     p_run.add_argument("--backend", default="npu", choices=["npu", "gpu"])
-    # : single-task `tab run` is the bring-up / smoke entrypoint and must
+    # : single-task `tmb run` is the bring-up / smoke entrypoint and must
     # be able to run verified mode so  /  single-task tests can grade
     # hidden shapes. self-reported grades public shapes only; verified also
     # grades the task's sealed `shapes.yaml.hidden_shapes` section.
@@ -197,7 +197,7 @@ def _argv_from(args, *keys: str) -> list[str]:
 
 def _source_checkout_only(subcommand: str) -> int:
     print(
-        f"tab {subcommand}: source-checkout-only subcommand -- it needs the "
+        f"tmb {subcommand}: source-checkout-only subcommand -- it needs the "
         "repository's scripts/ tree (not bundled in the pip wheel) plus the "
         "provenance opt-in deps. Run it from a git checkout of the bench repo "
         "with `pip install -e '.[infer]'`.",
@@ -497,7 +497,7 @@ def _cmd_run_suite(args) -> int:
                 # : `--mode` decides whether hidden shapes are graded.
                 r = evaluate(task.task_id, sol_py, backend=args.backend,
                              mode=args.mode, peak_table_path=args.peak_table)
-                # : same round_result schema as `tab run` — task-level
+                # : same round_result schema as `tmb run` — task-level
                 # s_t + baseline_ns/measured_ns provenance + per-shape detail.
                 per_task.append(_round_result_json(r, backend=args.backend))
             except Exception as exc:

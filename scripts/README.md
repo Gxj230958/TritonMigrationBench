@@ -31,7 +31,7 @@ provenance tooling and ship in the release tarball.
 
 ### `gpu_pipeline/` — operator shell wrappers around the pipeline scripts
 
-A few scripts are exposed as `tab` subcommands; when `tab` is installed from a pip
+A few scripts are exposed as `tmb` subcommands; when `tmb` is installed from a pip
 wheel (no `scripts/` tree) those degrade with a clear "source-checkout-only" message.
 
 Maintainer-only helper directories are excluded from the release tarball; the

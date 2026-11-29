@@ -469,7 +469,7 @@ hardware:
 
 provenance:
   added_in: "v0.1-scaffold"
-  authors: ["triton-ascend-bench team"]
+  authors: ["triton-migration-bench team"]
   last_modified: "2026-05-15"
   source_md_id: "{row.md_id}"
 '''

@@ -11,8 +11,8 @@ backfill) — that needs a 910B host, out of scope here.
 ## Quick start (on the GPU host)
 
 ```bash
-git clone <triton-ascend-bench repo>          # or: git pull
-cd triton-ascend-bench
+git clone <triton-migration-bench repo>          # or: git pull
+cd triton-migration-bench
 
 # 1. one-time environment setup (installs the bench on the host's
 #    existing torch/triton stack -- no frozen environment is pinned)

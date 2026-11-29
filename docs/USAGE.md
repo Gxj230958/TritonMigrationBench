@@ -8,13 +8,13 @@ bench works*, read [ARCHITECTURE.md](ARCHITECTURE.md) next.
 
 ```bash
 pip install -e .                                        # from a clone or release tarball
-tab init-solution L2_04_silu_and_mul                    # scaffold solution.py
+tmb init-solution L2_04_silu_and_mul                    # scaffold solution.py
 #   implement npu_triton_impl as a real Triton kernel   # see §3 for a full example
-tab run L2_04_silu_and_mul \
+tmb run L2_04_silu_and_mul \
     --solution solutions/L2_04_silu_and_mul/solution.py  # grade -> round_result.json
 #   author manifest.yaml in the solution dir           # validate-submission requires it
-tab package solutions/L2_04_silu_and_mul --out submission.tar.gz
-tab validate-submission submission.tar.gz               # then: tab submit ... --endpoint <url>
+tmb package solutions/L2_04_silu_and_mul --out submission.tar.gz
+tmb validate-submission submission.tar.gz               # then: tmb submit ... --endpoint <url>
 ```
 
 Each step is detailed below.
@@ -32,13 +32,13 @@ pip install -e '.[infer]'   # optional: only for provenance/severance tooling
 Python 3.10+ is required. Verify the CLI:
 
 ```bash
-tab --help                  # or: python3 -m ascendbench.engine.cli --help
+tmb --help                  # or: python3 -m ascendbench.engine.cli --help
 ```
 
 ## 2. Scaffold a solution
 
 ```bash
-tab init-solution L2_04_silu_and_mul
+tmb init-solution L2_04_silu_and_mul
 # -> scaffolded solutions/L2_04_silu_and_mul/solution.py
 ```
 
@@ -107,7 +107,7 @@ class from that task's `contract.md`; different tasks have different keys.
 Point `--solution` at the **`solution.py` file** (not the directory):
 
 ```bash
-tab run L2_04_silu_and_mul --solution solutions/L2_04_silu_and_mul/solution.py
+tmb run L2_04_silu_and_mul --solution solutions/L2_04_silu_and_mul/solution.py
 # prints a one-line summary (score=… coverage=… static_ok=… → round_result.json)
 ```
 
@@ -125,7 +125,7 @@ The `round_result.json` records the per-dimension verdict:
 (Status enums are broader than the common values shown; the above are the ones you meet first.)
 
 > `VERIFIED` / `CEILING_ACCEPTED` are **corpus provenance** statuses (how the
-> reference kernels were certified), not your `tab run` verdict. Your run
+> reference kernels were certified), not your `tmb run` verdict. Your run
 > reports the `*_status` fields above.
 
 ### Reading precision + performance detail
@@ -188,7 +188,7 @@ leaderboard scores. Roofline efficiency is judged per op, not against a fixed ba
 
 ### Verify your kernel: precision + performance
 
-Once `npu_triton_impl` runs, `tab run` answers two questions — is the output
+Once `npu_triton_impl` runs, `tmb run` answers two questions — is the output
 **numerically aligned** with the reference, and how does it **perform**.
 
 **Aligning precision.** Each task declares a **tolerance class** (`meta.yaml` /
@@ -218,7 +218,7 @@ are the raw latency, and `s_t` aggregates the throughput score.
 
 ### Run on the target NPU (Ascend 910B)
 
-`tab run` and `run-suite` **default to `--backend npu`** — the NPU path runs your
+`tmb run` and `run-suite` **default to `--backend npu`** — the NPU path runs your
 triton-ascend kernel on a real Atlas 910B. (`--backend gpu` is a CUDA self-check path, not an
 authoritative 910B run.)
 
@@ -255,20 +255,20 @@ tasks may need their offline golden artifacts.
 ## 5. Grade the whole suite
 
 ```bash
-tab run-suite --solutions-root solutions/    # one solution.py per task under the root
+tmb run-suite --solutions-root solutions/    # one solution.py per task under the root
 ```
 
 ## 6. Package and submit
 
 ```bash
-tab package solutions/L2_04_silu_and_mul --out submission.tar.gz
-tab validate-submission submission.tar.gz     # validate the bundle locally
-tab submit submission.tar.gz --endpoint <url> # validates the package; see below
+tmb package solutions/L2_04_silu_and_mul --out submission.tar.gz
+tmb validate-submission submission.tar.gz     # validate the bundle locally
+tmb submit submission.tar.gz --endpoint <url> # validates the package; see below
 ```
 
-`tab package` warns if `manifest.yaml` is missing (author it against
+`tmb package` warns if `manifest.yaml` is missing (author it against
 `ascendbench.manifest.SolutionManifest`); `validate-submission` then enforces
-the schema. **`tab submit` validates and reports** — the hosted leaderboard
+the schema. **`tmb submit` validates and reports** — the hosted leaderboard
 POST is the roadmap v0.1 service (README §Leaderboard), so no live endpoint
 is required to prepare a submission.
 
@@ -280,7 +280,7 @@ authoritative **performance** (Roofline) needs the target 910B. Here is the
 honest end-to-end on a dev box:
 
 ```bash
-tab init-solution L2_04_silu_and_mul --out /tmp/demo/sol
+tmb init-solution L2_04_silu_and_mul --out /tmp/demo/sol
 ```
 
 **(a) A plain-torch attempt is blocked** — proof the anti-gaming gate works:
@@ -296,7 +296,7 @@ findings: "no @triton.jit kernel found", "no tl.load found", "no tl.store found"
 interpreter for a CPU smoke:
 
 ```bash
-TRITON_INTERPRET=1 tab run L2_04_silu_and_mul --solution /tmp/demo/sol/solution.py
+TRITON_INTERPRET=1 tmb run L2_04_silu_and_mul --solution /tmp/demo/sol/solution.py
 # static_ok=True   correctness_status=fail   runtime_status=error   coverage=0.00
 ```
 

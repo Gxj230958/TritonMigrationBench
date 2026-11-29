@@ -15,7 +15,7 @@ Manual operator workflow:
   # On dev machine after rsync /tmp/r10_verdict/ back:
   python3 scripts/oracle/apply_oracle_equivalence_verdict.py --verdict-dir /tmp/r10_verdict/
   # OR:
-  tab apply-equivalence-verdict --verdict-dir /tmp/r10_verdict/
+  tmb apply-equivalence-verdict --verdict-dir /tmp/r10_verdict/
 """
 from __future__ import annotations
 

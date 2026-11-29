@@ -1,4 +1,4 @@
-# Heterogeneous Triton Benchmark (HTB)
+# TritonMigrationBench (TMB)
 
 > English: [README.md](README.md)
 
@@ -9,7 +9,7 @@
 
 ## 是什么
 
-Heterogeneous Triton Benchmark 评估一个 NPU triton-ascend 实现能否在 910B（Atlas A2 系列）上，在**正确性和性能**两个维度上，匹配来自 vLLM/SGLang 推理路径的 **GPU Triton 参考实现**。
+TritonMigrationBench 评估一个 NPU triton-ascend 实现能否在 910B（Atlas A2 系列）上，在**正确性和性能**两个维度上，匹配来自 vLLM/SGLang 推理路径的 **GPU Triton 参考实现**。
 
 与 [KernelBench](https://github.com/ScalingIntelligence/KernelBench)（PyTorch → CUDA 生成）和 [TritonBench](https://github.com/thunlp/TritonBench)（PyTorch → Triton 生成）不同，本项目是一个**迁移基准**：起点是来自 vLLM / SGLang 的*现有生产级 GPU Triton 代码*，目标是 910B 上的 NPU triton-ascend。
 
@@ -24,31 +24,31 @@ Heterogeneous Triton Benchmark 评估一个 NPU triton-ascend 实现能否在 91
 ### 作为提交者（移植一个 kernel）
 
 ```bash
-pip install triton-ascend-bench
+pip install triton-migration-bench
 
 # 1. Scaffold a solution dir for a specific task. The task_id is positional.
-tab init-solution L1_12_rms_norm_kernel --out my_solutions/L1_12_rms_norm_kernel
+tmb init-solution L1_12_rms_norm_kernel --out my_solutions/L1_12_rms_norm_kernel
 
 # 2. Write your NPU triton implementation in
 #    my_solutions/L1_12_rms_norm_kernel/solution.py
 #    Also drop a manifest.yaml at the root (see ascendbench.manifest.SolutionManifest).
 
 # 3. Run one task locally (positional task_id).
-tab run L1_12_rms_norm_kernel \
+tmb run L1_12_rms_norm_kernel \
     --solution my_solutions/L1_12_rms_norm_kernel/solution.py \
     --backend gpu \
     --out round_result.json
 
 # 4. Run the whole suite (one solution.py per task expected at <root>/<task_id>/solution.py).
-tab run-suite \
+tmb run-suite \
     --solutions-root my_solutions \
     --backend gpu \
     --out suite_results.json
 
 # 5. Package and submit. `package` warns if manifest.yaml is missing.
-tab package my_solutions/L1_12_rms_norm_kernel --out submission.tar.gz
-tab validate-submission submission.tar.gz                     # schema-check the manifest
-tab submit submission.tar.gz --endpoint https://leaderboard.example.com
+tmb package my_solutions/L1_12_rms_norm_kernel --out submission.tar.gz
+tmb validate-submission submission.tar.gz                     # schema-check the manifest
+tmb submit submission.tar.gz --endpoint https://leaderboard.example.com
 ```
 
 ### 作为基准维护者

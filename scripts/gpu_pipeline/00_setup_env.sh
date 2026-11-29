@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 00_setup_env.sh -- GPU-host environment setup for triton-ascend-bench.
+# 00_setup_env.sh -- GPU-host environment setup for triton-migration-bench.
 #
 # Run this FIRST, right after `git clone`, on the NVIDIA CUDA GPU host.
 # It is idempotent: re-running only does what is missing.
@@ -231,12 +231,12 @@ require_cuda
 log_ok "CUDA is available to torch"
 
 # --- 5. bench import + CLI smoke check --------------------------------------
-log_info "verifying the 'tab' CLI entrypoint ..."
+log_info "verifying the 'tmb' CLI entrypoint ..."
 python3 -c "import ascendbench; print('  ascendbench import OK')"
-if command -v tab >/dev/null 2>&1; then
-    log_ok "tab CLI on PATH"
+if command -v tmb >/dev/null 2>&1; then
+    log_ok "tmb CLI on PATH"
 else
-    log_warn "tab not on PATH -- use 'python3 -m ascendbench.engine.cli' instead"
+    log_warn "tmb not on PATH -- use 'python3 -m ascendbench.engine.cli' instead"
 fi
 
 echo

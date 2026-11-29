@@ -543,7 +543,7 @@ hardware:
 provenance:
   added_in: v0.1-scaffold
   authors:
-  - triton-ascend-bench team
+  - triton-migration-bench team
   last_modified: '2026-05-15'
   source_md_id: L1-30
   errata_note: 'v3.2 errata: original slot (L1_30_prepare_mrope_positions) had no

@@ -94,7 +94,7 @@ TAB_C_CLI_CMD='my-cli --print {prompt}'
 
 # Bench repository root. Defaults to the git toplevel of the cwd at
 # tab_quickstart.sh invocation.
-# TAB_BENCH_REPO="/path/to/triton-ascend-bench"
+# TAB_BENCH_REPO="/path/to/triton-migration-bench"
 
 # Resolver classification log (produced by 'resolve', consumed by
 # 'smoke' / 'full').

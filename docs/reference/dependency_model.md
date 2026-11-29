@@ -1,6 +1,6 @@
 # Dependency Model — Runtime Decoupling from vLLM / SGLang
 
-Heterogeneous Triton Benchmark's tasks are Triton operators **extracted from vLLM and SGLang
+TritonMigrationBench's tasks are Triton operators **extracted from vLLM and SGLang
 production inference code**. A natural worry follows: *does running the benchmark
 drag in the whole vLLM / SGLang stack?* It does not. This document explains how
 the runtime is decoupled, what you actually install, and how that decoupling is
@@ -10,7 +10,7 @@ side of that guarantee, see [`correctness_model.md`](correctness_model.md)).
 ## 1. Summary
 
 - **The runtime imports zero vLLM / SGLang.** Importing the `ascendbench`
-  package and running `tab run` never imports `vllm` or `sglang`, and neither is
+  package and running `tmb run` never imports `vllm` or `sglang`, and neither is
   a runtime dependency.
 - **Default install is 8 standard packages** — `torch`, `triton`, `numpy`,
   `pyyaml`, `safetensors`, `click`, `rich`, `einops` (Python ≥ 3.10). None of
@@ -25,7 +25,7 @@ side of that guarantee, see [`correctness_model.md`](correctness_model.md)).
 
 | Role | What they do | What they install |
 |------|--------------|-------------------|
-| **Submitter / evaluator** | Port a kernel, grade it (`tab run`) | the package + `torch`/`triton`/numpy stack; **no vLLM/SGLang** |
+| **Submitter / evaluator** | Port a kernel, grade it (`tmb run`) | the package + `torch`/`triton`/numpy stack; **no vLLM/SGLang** |
 | **Benchmark maintainer** | Re-derive provenance, re-run upstream-equivalence (S2/C2), add tasks | additionally the `[infer]` extra + an external `infer/` checkout of the vLLM/SGLang sources |
 
 The submitter footprint is the public-release surface. The maintainer footprint
@@ -56,7 +56,7 @@ A symbol is therefore either *unused* by the extracted single operator (a
 module-level import the surrounding serving class needed — provably 0 effect) or
 *used* as a config value — and **S2 verifies the latter empirically** (below).
 
-**(c) Re-authored oracle, not a re-run kernel.** `tab run` grades a submission
+**(c) Re-authored oracle, not a re-run kernel.** `tmb run` grades a submission
 against the hand-written PyTorch oracle `oracle_pytorch.py` (or a pre-stored
 golden tensor), **not** by re-executing the frozen upstream kernel. So the
 runtime grade path needs neither the upstream sources nor the
@@ -74,7 +74,7 @@ evidence**, isolated so it never reaches the runtime:
 - **`ascendbench/upstream_shims/`** — a `vllm.triton_utils` forward-shim used
   *only* on the S2 **original** side, to run the real upstream kernel under
   `TRITON_INTERPRET=1` for the equivalence comparison. Its only `import vllm`
-  statements are lazy (inside functions) and never reached on `tab run`.
+  statements are lazy (inside functions) and never reached on `tmb run`.
 - **`[infer]` extra + `scripts/`** — the resolve / oracle / severance machinery
   that puts an external `infer/` vLLM/SGLang checkout on `sys.path`. Wheel-
   excluded; degrades with an actionable message if invoked without the extra.
@@ -113,7 +113,7 @@ Runtime purity is enforced mechanically by the import-deny gate
    shipped package or task runtime files — the load-bearing check, since it
    covers code paths a single run would not reach.
 
-A `tab run` smoke (a skeleton solution, which exits at static-check before full
+A `tmb run` smoke (a skeleton solution, which exits at static-check before full
 grading) confirms the entry path imports nothing upstream; the import-surface
 walk and static scan above are what carry the full-runtime guarantee.
 

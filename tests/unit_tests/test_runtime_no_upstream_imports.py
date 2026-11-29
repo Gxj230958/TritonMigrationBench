@@ -8,7 +8,7 @@ Three complementary checks (the bench has no general CI beyond
    discover + import every runtime submodule (excluding the vendored
    ``frozen.deps`` tree and the guarded ``frozen.snapshots`` data) and assert
    none pulled upstream into ``sys.modules``.
-2. ``tab run`` purity: run an actual ``tab run`` with vllm/sglang blocked and
+2. ``tmb run`` purity: run an actual ``tmb run`` with vllm/sglang blocked and
    assert it never attempts an upstream import.
 3. Static backstop: a module-top ``import vllm``/``sglang`` scan over the shipped
    importable tree + task runtime files (covers ``frozen.deps``, which is
@@ -100,7 +100,7 @@ def test_runtime_import_surface_has_no_upstream():
 
 
 def test_tab_run_does_not_import_upstream(tmp_path):
-    """Run an actual ``tab run`` (skeleton solution) with vllm/sglang blocked at
+    """Run an actual ``tmb run`` (skeleton solution) with vllm/sglang blocked at
     import; it must never attempt an upstream import. This covers the cli + eval +
     static-check ENTRY path's import purity -- the skeleton bails at static check
     before grade execution (eval.py returns early); full candidate/oracle
@@ -128,7 +128,7 @@ def test_tab_run_does_not_import_upstream(tmp_path):
                     raise ImportError("blocked upstream import: " + fullname)
                 return None
         sys.meta_path.insert(0, _Block())
-        sys.argv = ["tab", "run", "L1_12_rms_norm",
+        sys.argv = ["tmb", "run", "L1_12_rms_norm",
                     "--solution", {str(sol_dir / "solution.py")!r},
                     "--backend", "gpu", "--out", {str(out_path)!r}]
         from ascendbench.engine.cli import main
@@ -147,7 +147,7 @@ def test_tab_run_does_not_import_upstream(tmp_path):
         cwd=_REPO_ROOT, capture_output=True, text=True,
     )
     assert r.returncode == 0, (
-        f"tab run attempted an upstream import or crashed:\n{r.stdout}\n{r.stderr}"
+        f"tmb run attempted an upstream import or crashed:\n{r.stdout}\n{r.stderr}"
     )
 
 

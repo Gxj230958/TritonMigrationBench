@@ -112,7 +112,7 @@ docker run --rm \
     -v /runner/kernel:/kernel:ro \
     -v /runner/output:/output:rw \
     -v /runner/shim:/runner_shim:ro \
-    tab-npu:verified candidate_entry.py
+    tmb-npu:verified candidate_entry.py
 ```
 
 ## Forbidden Inside Candidate Sandbox

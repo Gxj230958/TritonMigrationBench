@@ -146,7 +146,7 @@ def tiny_cli_fixture(tiny_eval_fixture, monkeypatch):
     monkeypatch.setattr(dataset, "iter_all_tasks", lambda: [task])
 
     def run(*args):
-        monkeypatch.setattr(sys, "argv", ["tab", *args])
+        monkeypatch.setattr(sys, "argv", ["tmb", *args])
         return cli.main()
 
     return task, solution, run

@@ -18,7 +18,7 @@ scripts/internal/
 scripts/internal/**
 
 # INTERNAL dev-only helper scripts (corpus authoring / diagnostics / full
-# regression driver) -- not part of the public `tab` surface
+# regression driver) -- not part of the public `tmb` surface
 
 # INTERNAL tests covering the automation orchestrator + its libraries
 tests/unit_tests/test_lib_*.py

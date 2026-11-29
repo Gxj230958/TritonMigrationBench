@@ -7,13 +7,13 @@ Quick Start 的动手版；想了解 *bench 的工作原理*,接着读 [ARCHITEC
 
 ```bash
 pip install -e .                                        # 从 clone 或 release tarball
-tab init-solution L2_04_silu_and_mul                    # scaffold solution.py
+tmb init-solution L2_04_silu_and_mul                    # scaffold solution.py
 #   把 npu_triton_impl 实现成真 Triton 内核             # 完整例子见 §3
-tab run L2_04_silu_and_mul \
+tmb run L2_04_silu_and_mul \
     --solution solutions/L2_04_silu_and_mul/solution.py  # 评分 -> round_result.json
 #   在 solution 目录里编写 manifest.yaml                # validate-submission 需要它
-tab package solutions/L2_04_silu_and_mul --out submission.tar.gz
-tab validate-submission submission.tar.gz               # 之后:tab submit ... --endpoint <url>
+tmb package solutions/L2_04_silu_and_mul --out submission.tar.gz
+tmb validate-submission submission.tar.gz               # 之后:tmb submit ... --endpoint <url>
 ```
 
 每一步下面详述。
@@ -31,13 +31,13 @@ pip install -e '.[infer]'   # 可选:仅 provenance/severance 工具需要
 需要 Python 3.10+。验证 CLI:
 
 ```bash
-tab --help                  # 或:python3 -m ascendbench.engine.cli --help
+tmb --help                  # 或:python3 -m ascendbench.engine.cli --help
 ```
 
 ## 2. Scaffold 一个 solution
 
 ```bash
-tab init-solution L2_04_silu_and_mul
+tmb init-solution L2_04_silu_and_mul
 # -> scaffolded solutions/L2_04_silu_and_mul/solution.py
 ```
 
@@ -103,7 +103,7 @@ def npu_triton_impl(inputs: dict) -> dict:
 `--solution` 指向 **`solution.py` 文件**(不是目录):
 
 ```bash
-tab run L2_04_silu_and_mul --solution solutions/L2_04_silu_and_mul/solution.py
+tmb run L2_04_silu_and_mul --solution solutions/L2_04_silu_and_mul/solution.py
 # 打印一行摘要(score=… coverage=… static_ok=… → round_result.json)
 ```
 
@@ -121,7 +121,7 @@ tab run L2_04_silu_and_mul --solution solutions/L2_04_silu_and_mul/solution.py
 (各 status 的枚举比这里列的常见值更宽;上面是你最先遇到的那些。)
 
 > `VERIFIED` / `CEILING_ACCEPTED` 是**语料 provenance** 状态(参考内核如何被认证的),
-> 不是你 `tab run` 的判定。你的 run 报告的是上面的 `*_status` 字段。
+> 不是你 `tmb run` 的判定。你的 run 报告的是上面的 `*_status` 字段。
 
 ### 读精度 + 性能细节
 
@@ -178,7 +178,7 @@ for s in d["shape_results"]:
 
 ### 验证你的 kernel:精度对齐 + 性能确认
 
-`npu_triton_impl` 一跑,`tab run` 回答两件事 —— 输出跟参考**数值对齐**了吗、**性能**如何。
+`npu_triton_impl` 一跑,`tmb run` 回答两件事 —— 输出跟参考**数值对齐**了吗、**性能**如何。
 
 **对齐精度。** 每个 task 声明一个 **tolerance class**(`meta.yaml` / `contract.md` §Tolerance
 class —— L2_04 是 `elementwise`)。你的输出按该 class 跟 PyTorch oracle 比:float `allclose`
@@ -202,7 +202,7 @@ the multiply is load-bearing"* —— fp32 算 SiLU、cast 回、再乘)。
 
 ### 在目标 NPU(Ascend 910B)上运行
 
-`tab run` 和 `run-suite` **默认 `--backend npu`** —— NPU 路径把你的 triton-ascend 内核跑在真
+`tmb run` 和 `run-suite` **默认 `--backend npu`** —— NPU 路径把你的 triton-ascend 内核跑在真
 Atlas 910B 上。(`--backend gpu` 是 CUDA 自检路径,**不是**权威 910B 运行。)
 
 **环境。** 真 NPU 运行需 `torch_npu` + `triton-ascend` + CANN 及驱动环境
@@ -232,19 +232,19 @@ Atlas 910B 上。(`--backend gpu` 是 CUDA 自检路径,**不是**权威 910B �
 ## 5. 评分整个 suite
 
 ```bash
-tab run-suite --solutions-root solutions/    # root 下每个任务一个 solution.py
+tmb run-suite --solutions-root solutions/    # root 下每个任务一个 solution.py
 ```
 
 ## 6. 打包与提交
 
 ```bash
-tab package solutions/L2_04_silu_and_mul --out submission.tar.gz
-tab validate-submission submission.tar.gz     # 本地校验 bundle
-tab submit submission.tar.gz --endpoint <url> # 校验 package;见下
+tmb package solutions/L2_04_silu_and_mul --out submission.tar.gz
+tmb validate-submission submission.tar.gz     # 本地校验 bundle
+tmb submit submission.tar.gz --endpoint <url> # 校验 package;见下
 ```
 
-`tab package` 在 `manifest.yaml` 缺失时**告警**(按 `ascendbench.manifest.SolutionManifest`
-编写);`validate-submission` 随后强制 schema。**`tab submit` 做校验并报告** —— 托管
+`tmb package` 在 `manifest.yaml` 缺失时**告警**(按 `ascendbench.manifest.SolutionManifest`
+编写);`validate-submission` 随后强制 schema。**`tmb submit` 做校验并报告** —— 托管
 leaderboard 的 POST 是 roadmap 的 v0.1 服务(README §Leaderboard),准备一个提交并不需要
 在线 endpoint。
 
@@ -254,7 +254,7 @@ leaderboard 的 POST 是 roadmap 的 v0.1 服务(README §Leaderboard),准备一
 留在 CPU 上);权威**性能**(Roofline)需要目标 910B。下面是 dev 机上诚实的端到端:
 
 ```bash
-tab init-solution L2_04_silu_and_mul --out /tmp/demo/sol
+tmb init-solution L2_04_silu_and_mul --out /tmp/demo/sol
 ```
 
 **(a) 纯 torch 的尝试被拦下** —— 证明反作弊门有效:
@@ -269,7 +269,7 @@ findings: "no @triton.jit kernel found", "no tl.load found", "no tl.store found"
 **(b) 真 Triton 内核通过静态门**;用 Triton 解释器做 CPU smoke:
 
 ```bash
-TRITON_INTERPRET=1 tab run L2_04_silu_and_mul --solution /tmp/demo/sol/solution.py
+TRITON_INTERPRET=1 tmb run L2_04_silu_and_mul --solution /tmp/demo/sol/solution.py
 # static_ok=True   correctness_status=fail   runtime_status=error   coverage=0.00
 ```
 

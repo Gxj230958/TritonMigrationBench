@@ -1,11 +1,11 @@
-# Heterogeneous Triton Benchmark — 架构
+# TritonMigrationBench — 架构
 
 > English: [../ARCHITECTURE.md](../ARCHITECTURE.md)
 
-HTB 是如何构建的，以及一次评测的流程：这是
+TMB 是如何构建的，以及一次评测的流程：这是
 [README](../../README.zh.md) 的"工作原理"配套文档。
 
-HTB 是一个 **迁移基准**。每个任务取一个真实的生产环境 GPU Triton
+TMB 是一个 **迁移基准**。每个任务取一个真实的生产环境 GPU Triton
 内核（来自 vLLM / SGLang / flash-linear-attention），并提出这样的问题：它能否
 在不损失正确性或性能的前提下，通过 `triton-ascend` 移植到 Ascend 910B NPU？该语料库共有
 **101 个任务** —— L1 有 36 个（单算子 / elementwise /
@@ -27,7 +27,7 @@ reduce / quant），L2 有 35 个（融合 / matmul / MoE / 状态空间步进�
 ## 1. 仓库布局
 
 ```
-triton-ascend-bench/
+triton-migration-bench/
 ├── tasks/                  # the corpus — level1/ level2/ level3/, one dir per task
 ├── ascendbench/            # the Python package (harness, grader, scoring, loaders)
 ├── scripts/                # provider-side corpus-construction pipeline
@@ -70,7 +70,7 @@ Canary 陷阱任务存放在 `tasks/_canary/` 下。加载器的 `iter_all_tasks
 | `input_spec/` | `inputs.py` —— `build_inputs`（从 `shapes.yaml` 物化一个 shape 的输入）、用于 IPC 的 `split_inputs`/`merge_inputs`；`expr.py` —— `eval_numeric`，一个 AST 白名单化的 knob 公式求值器（绝不裸用 `eval`）；`param_constraints.py` —— 算子输入契约 + `resolve_task_status`。 |
 | `integrity/` | `process_isolation.py` —— 隔离的候选实现 runner；`static_checker.py` —— AST 允许/拒绝扫描 + 运行时审计钩子；`adversarial.py` —— canary 与变形检查；`wrapper_contract.py`。 |
 | `correctness/` | `tolerance.py` —— `load_policy` + `compare`；`golden_store.py`；`determinism.py`。 |
-| `engine/` | `eval.py` —— `evaluate()`，逐任务编排器；`cli.py` —— `tab` 命令行接口。 |
+| `engine/` | `eval.py` —— `evaluate()`，逐任务编排器；`cli.py` —— `tmb` 命令行接口。 |
 | `perf/` | `scoring.py` —— `capped_geomean_native`、`compute_t_ref`、Roofline 效率运算；`cost_model.py`；`peak_table.py`；`timing.py`。 |
 | `backends/` | `get_backend(...)` → `GpuBackend` / `NpuBackend`：设备初始化、事件计时器、内核事件 profiler、编译预热策略。 |
 | `release_gate/` | `eligibility.py` —— `compute_release_ready_eligible`、`is_provenance_eligible`、`release_status_pass`；`sanity_gate.py`。 |
@@ -261,7 +261,7 @@ release-ready = score_eligible ∩ { tasks where is_provenance_eligible(meta) }
 解析式字节公式在结构上无法在每个 shape 上都命中一个紧的逐 shape 容差。它的逐 shape 证据与 PASS/BLOCKED 状态会作为
 元数据保留；以它为发布门要么会因为一个 perf-model 技术细节把发布钉红，
 要么会推向不诚实的逐 shape 拟合。所有三个
-release-status 权威（`validate_tasks.py`、`tab analyze` 报告器，以及
+release-status 权威（`validate_tasks.py`、`tmb analyze` 报告器，以及
 切断验证器）调用 **同一套** eligibility 函数，因此
 阻断集合在构造上是一致的。
 
@@ -271,7 +271,7 @@ release-status 权威（`validate_tasks.py`、`tab analyze` 报告器，以及
 
 | 角色 | 硬件 | 运行 |
 |-------|----------|------|
-| **Submitter** | 任意（不需要 GPU/NPU） | `tab run` / `tab run-suite`：静态检查 → 隔离子进程 → 针对进程内 PyTorch oracle 的 `tolerance.compare`。这是独立、可本地复现的正确性路径。 |
+| **Submitter** | 任意（不需要 GPU/NPU） | `tmb run` / `tmb run-suite`：静态检查 → 隔离子进程 → 针对进程内 PyTorch oracle 的 `tolerance.compare`。这是独立、可本地复现的正确性路径。 |
 | **Provider（离线）** | GPU（H100/A100） | oracle 等价性交叉核对 —— 冻结的 `kernel.py` 对比 `oracle_pytorch.py`，在容差类下 —— 外加 golden 采集与切断验证。GPU 是 *交叉核对* 主机，绝不是迁移目标。 |
 | **Provider（verified）** | Ascend 910B NPU | 权威的 verified 运行：移植后的内核在 910B 上对 public + hidden shapes 重新执行，并测量延迟。迁移在这里被真正证明。 |
 
@@ -291,7 +291,7 @@ release-status 权威（`validate_tasks.py`、`tab analyze` 报告器，以及
   safetensors IPC）。完整的设备沙箱 —— Docker + seccomp + cgroup 限制、
   一个 NPU 设备允许名单，以及 trusted-shim 的别名 / `data_ptr` 检查 —— 已为 910B 机器层
   规定，但尚未接入 runner。
-- **公开排行榜 + 提交 broker。** `tab submit` 端点与
+- **公开排行榜 + 提交 broker。** `tmb submit` 端点与
   两层（self-reported / verified）排行榜，外加一个为可信 golden 分发
   服务的签名制品 broker，均在计划中。CLI 表面已存在；
   托管服务尚不存在。

@@ -510,8 +510,8 @@ and is not attributed to the harness without a controlled diagnosis.
 ```bash
 source /usr/local/Ascend/ascend-toolkit/set_env.sh
 python scripts/internal/streaming_validation.py inventory \
-  --tasks /path/to/HeterogeneousTritonBenchmark/tasks \
-  --experiments /path/to/tab-experiments --out /path/to/evidence
+  --tasks /path/to/TritonMigrationBench/tasks \
+  --experiments /path/to/tmb-experiments --out /path/to/evidence
 TAB_PASS_TIMEOUT_S=1800 python scripts/internal/streaming_validation.py campaign \
   --out /path/to/evidence --device 0
 python scripts/internal/streaming_summary.py /path/to/evidence
@@ -519,7 +519,7 @@ python scripts/internal/streaming_summary.py /path/to/evidence
 # Select additional existing candidates using a primary merged summary.
 python scripts/internal/streaming_supplement.py \
   --suite /path/to/evidence --summary /path/to/primary-merged/summary.json \
-  --experiments /path/to/tab-experiments --out /path/to/supplement
+  --experiments /path/to/tmb-experiments --out /path/to/supplement
 TAB_PASS_TIMEOUT_S=1800 python scripts/internal/streaming_validation.py suite \
   --out /path/to/supplement --workers 8 --device 0
 

@@ -193,7 +193,7 @@ def test_shapes_overlay_suppressed_from_help():
 
 
 def test_run_has_mode_flag():
-    """`tab run` (the single-task bring-up entrypoint) advertises
+    """`tmb run` (the single-task bring-up entrypoint) advertises
     `--mode` so W2.1 / W4.3 single-task verified runs are possible."""
     r = _run_tab("run", "--help")
     out = r.stdout + r.stderr

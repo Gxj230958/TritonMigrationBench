@@ -3,14 +3,14 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "triton-ascend-bench"
+name = "triton-migration-bench"
 version = "0.1.0"
 description = "Migration Benchmark for porting GPU Triton kernels to Ascend 910B via triton-ascend"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
 authors = [
-    { name = "Heterogeneous Triton Benchmark Authors" },
+    { name = "TritonMigrationBench Authors" },
 ]
 keywords = ["benchmark", "triton", "ascend", "npu", "910b", "migration"]
 classifiers = [
@@ -154,13 +154,13 @@ infer = [
 ]
 
 [project.scripts]
-tab = "ascendbench.engine.cli:main"
+tmb = "ascendbench.engine.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/sii-ai-infra/triton-ascend-bench"
-Documentation = "https://triton-ascend-bench.readthedocs.io"
-Repository = "https://github.com/sii-ai-infra/triton-ascend-bench"
-Issues = "https://github.com/sii-ai-infra/triton-ascend-bench/issues"
+Homepage = "https://github.com/sii-ai-infra/triton-migration-bench"
+Documentation = "https://triton-migration-bench.readthedocs.io"
+Repository = "https://github.com/sii-ai-infra/triton-migration-bench"
+Issues = "https://github.com/sii-ai-infra/triton-migration-bench/issues"
 
 [tool.setuptools.packages.find]
 include = ["ascendbench*"]

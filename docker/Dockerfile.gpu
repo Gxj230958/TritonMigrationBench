@@ -26,4 +26,4 @@ RUN pip install --no-cache-dir -e ".[dev,gpu]"
 ENV TRITON_CACHE_DIR=/runner_cache/triton
 ENV HF_HOME=/runner_cache/hf
 
-ENTRYPOINT ["tab"]
+ENTRYPOINT ["tmb"]

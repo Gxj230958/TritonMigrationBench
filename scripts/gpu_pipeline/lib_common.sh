@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# lib_common.sh -- shared helpers for the triton-ascend-bench GPU pipeline.
+# lib_common.sh -- shared helpers for the triton-migration-bench GPU pipeline.
 #
 # Sourced by every gpu_pipeline/*.sh script. Provides: repo-root discovery,
 # colourised logging, step framing, a CUDA precheck, and an idempotent
@@ -11,7 +11,7 @@
 # ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
-# REPO_ROOT = the triton-ascend-bench checkout. lib_common.sh lives at
+# REPO_ROOT = the triton-migration-bench checkout. lib_common.sh lives at
 # <repo>/scripts/gpu_pipeline/lib_common.sh, so the repo root is two
 # directories up from this file.
 _LIB_COMMON_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

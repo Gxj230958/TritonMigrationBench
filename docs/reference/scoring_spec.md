@@ -88,7 +88,7 @@ $$\text{hardware\_utilization} = \max\!\Big(\frac{\text{achieved}_{HBM}}{\beta_{
   "task_id": "L1_12_rms_norm",
   "task_bundle_sha": "<frozen sha>",
   "solution_sha": "<submitter sha>",
-  "runner_hash": "tab-0.1.0+<git sha>",
+  "runner_hash": "tmb-0.1.0+<git sha>",
   "container_digest": "sha256:...",
   "hardware_id": "910B-A2-card-0",
   "software_hash": {"cann": "8.5.0", "torch_npu": "2.8.0", "triton_ascend": "3.2.0"},

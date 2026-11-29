@@ -294,7 +294,7 @@ def test_r7_4_error_duplicate_does_not_overwrite_graded():
 
 
 def test_r7_4_analyze_counts_duplicate_and_runs_clean(tmp_path):
-    """End-to-end smoke: `tab analyze` over a verified suite with a
+    """End-to-end smoke: `tmb analyze` over a verified suite with a
     duplicate score-eligible task_id (first `suspicious`, duplicate
     `quarantined`) runs clean and counts the duplicate, exercising the
     real duplicate-merge code path. The merged severity itself is pinned

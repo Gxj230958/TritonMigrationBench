@@ -427,7 +427,7 @@ hardware:
 provenance:
   added_in: v0.1-scaffold
   authors:
-  - triton-ascend-bench team
+  - triton-migration-bench team
   last_modified: '2026-05-15'
   source_md_id: L3-01
   errata_note: 'v3.2: upstream renamed/merged kernel_unified_attention_3d → kernel_unified_attention

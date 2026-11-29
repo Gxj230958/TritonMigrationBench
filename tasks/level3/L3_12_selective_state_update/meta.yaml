@@ -527,7 +527,7 @@ hardware:
 provenance:
   added_in: v0.1
   authors:
-  - triton-ascend-bench team
+  - triton-migration-bench team
   last_modified: '2026-06-01'
   source_md_id: L2-41
   golden:

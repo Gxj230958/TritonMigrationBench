@@ -12,7 +12,7 @@ For each task with provenance.golden.oracle_pyref_status == "ALIGNED_READY":
 
 Manual operator workflow:
   ssh <gpu-host>
-  cd /path/to/triton-ascend-bench && git pull
+  cd /path/to/triton-migration-bench && git pull
   bash scripts/gpu_pipeline/oracle_equivalence_verify.sh --task-list <task1,task2,...>
   # OR: bash scripts/gpu_pipeline/oracle_equivalence_verify.sh --all
   # then rsync /tmp/r10_verdict/ back to dev machine, run apply script.

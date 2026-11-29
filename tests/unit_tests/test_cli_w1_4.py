@@ -1,9 +1,9 @@
 """W1.4 — CLI round_result schema tests.
 
-`tab run` must emit the W1.4 producer schema (task-level `s_t`, the
+`tmb run` must emit the W1.4 producer schema (task-level `s_t`, the
 DESIGN §9 provenance pair `baseline_ns`/`measured_ns`, the orthogonal
 `task_status` field, and per-shape Roofline + timing detail), and
-`tab validate-result` must accept that schema — including the
+`tmb validate-result` must accept that schema — including the
 `task_status != "evaluated"` case where the perf fields are `null`.
 """
 from __future__ import annotations
@@ -24,7 +24,7 @@ def _run_tab(*args: str) -> subprocess.CompletedProcess:
 
 
 def test_run_emits_w1_4_schema(tmp_path, tiny_cli_fixture):
-    """`tab run` round_result.json carries s_t / baseline_ns / measured_ns
+    """`tmb run` round_result.json carries s_t / baseline_ns / measured_ns
     / task_status and a per-shape shape_results list."""
     task, solution, run = tiny_cli_fixture
     out = tmp_path / "round_result.json"

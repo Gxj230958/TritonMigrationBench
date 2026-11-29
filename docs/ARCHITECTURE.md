@@ -1,11 +1,11 @@
-# Heterogeneous Triton Benchmark — Architecture
+# TritonMigrationBench — Architecture
 
 > 中文版：[zh/ARCHITECTURE.md](zh/ARCHITECTURE.md)
 
-How HTB is built and how an evaluation flows: the "how it works" companion to
+How TMB is built and how an evaluation flows: the "how it works" companion to
 the [README](../README.md).
 
-HTB is a **migration benchmark**. Each task takes a real production GPU Triton
+TMB is a **migration benchmark**. Each task takes a real production GPU Triton
 kernel (from vLLM / SGLang / flash-linear-attention) and asks: can it be ported
 to an Ascend 910B NPU via `triton-ascend` without losing correctness or
 performance? The corpus is **101 tasks** — 36 at L1 (single-op / elementwise /
@@ -27,7 +27,7 @@ Two facts shape the whole design:
 ## 1. Repository layout
 
 ```
-triton-ascend-bench/
+triton-migration-bench/
 ├── tasks/                  # the corpus — level1/ level2/ level3/, one dir per task
 ├── ascendbench/            # the Python package (harness, grader, scoring, loaders)
 ├── scripts/                # provider-side corpus-construction pipeline
@@ -71,7 +71,7 @@ score-eligible denominator; they are surfaced only by the dedicated
 | `input_spec/` | `inputs.py` — `build_inputs` (materialises a shape's inputs from `shapes.yaml`), `split_inputs`/`merge_inputs` for the IPC; `expr.py` — `eval_numeric`, an AST-whitelisted knob-formula evaluator (never bare `eval`); `param_constraints.py` — the operator input contract + `resolve_task_status`. |
 | `integrity/` | `process_isolation.py` — the isolated candidate runner; `static_checker.py` — the AST allow/deny pass + the runtime audit hook; `adversarial.py` — canary and metamorphic checks; `wrapper_contract.py`. |
 | `correctness/` | `tolerance.py` — `load_policy` + `compare`; `golden_store.py`; `determinism.py`. |
-| `engine/` | `eval.py` — `evaluate()`, the per-task orchestrator; `cli.py` — the `tab` command-line interface. |
+| `engine/` | `eval.py` — `evaluate()`, the per-task orchestrator; `cli.py` — the `tmb` command-line interface. |
 | `perf/` | `scoring.py` — `capped_geomean_native`, `compute_t_ref`, the Roofline efficiency math; `cost_model.py`; `peak_table.py`; `timing.py`. |
 | `backends/` | `get_backend(...)` → `GpuBackend` / `NpuBackend`: device init, event timer, kernel-event profiler, compile-warmup policy. |
 | `release_gate/` | `eligibility.py` — `compute_release_ready_eligible`, `is_provenance_eligible`, `release_status_pass`; `sanity_gate.py`. |
@@ -264,7 +264,7 @@ analytic bytes formula structurally unable to hit a tight per-shape tolerance on
 every shape. Its per-shape evidence and PASS/BLOCKED status stay recorded as
 metadata; gating release on it would either pin release red on a perf-model
 technicality or push toward dishonest shape-specific fitting. All three
-release-status authorities (`validate_tasks.py`, the `tab analyze` reporter, and
+release-status authorities (`validate_tasks.py`, the `tmb analyze` reporter, and
 the severance verifier) call the **same** eligibility functions, so the blocking
 set is identical by construction.
 
@@ -274,7 +274,7 @@ set is identical by construction.
 
 | Actor | Hardware | Runs |
 |-------|----------|------|
-| **Submitter** | any (no GPU/NPU needed) | `tab run` / `tab run-suite`: static check → isolated subprocess → `tolerance.compare` vs the in-process PyTorch oracle. This is the standalone, locally-reproducible correctness path. |
+| **Submitter** | any (no GPU/NPU needed) | `tmb run` / `tmb run-suite`: static check → isolated subprocess → `tolerance.compare` vs the in-process PyTorch oracle. This is the standalone, locally-reproducible correctness path. |
 | **Provider (offline)** | GPU (H100/A100) | The oracle-equivalence cross-check — frozen `kernel.py` vs `oracle_pytorch.py` under the tolerance class — plus golden capture and severance verification. The GPU is the *cross-check* host, never the migration target. |
 | **Provider (verified)** | Ascend 910B NPU | The authoritative verified run: the ported kernel re-executed on the 910B over public + hidden shapes, with measured latency. This is where migration is actually proven. |
 
@@ -294,7 +294,7 @@ These are designed but **not** shipped; nothing above depends on them.
   safetensors IPC). The full device sandbox — Docker + seccomp + cgroup limits,
   an NPU device allowlist, and the trusted-shim alias / `data_ptr` checks — is
   specified for the 910B machine layer but is not yet wired into the runner.
-- **Public leaderboard + submission broker.** The `tab submit` endpoint and the
+- **Public leaderboard + submission broker.** The `tmb submit` endpoint and the
   two-tier (self-reported / verified) leaderboard, plus a signed-artifact broker
   for trusted golden distribution, are planned. CLI surface exists; the hosted
   service does not.

@@ -1,4 +1,4 @@
-"""Smoke tests for `tab` CLI subcommands.
+"""Smoke tests for `tmb` CLI subcommands.
 
 validate-submission / package / static-check / analyze
 must all be executable, not stubbed return-2.
@@ -27,7 +27,7 @@ def test_tab_help_lists_all_subcommands():
         "init-solution", "run", "run-suite", "package", "submit",
         "validate-submission", "validate-result", "static-check", "analyze",
     ]:
-        assert cmd in out, f"`tab --help` does not list `{cmd}`"
+        assert cmd in out, f"`tmb --help` does not list `{cmd}`"
 
 
 def test_init_solution_and_static_check_smoke(tmp_path):
@@ -559,7 +559,7 @@ def test_validate_submission_accepts_well_formed(tmp_path):
 
 
 def test_tab_run_does_not_crash_on_skeleton_solution(tmp_path):
-    """regression: `tab run` must not raise TypeError."""
+    """regression: `tmb run` must not raise TypeError."""
     sol_dir = tmp_path / "sol"
     _run_tab("init-solution", "L1_12_rms_norm", "--out", str(sol_dir))
     # Skeleton solution will fail static check but the CLI must exit

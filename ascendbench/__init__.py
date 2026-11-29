@@ -1,4 +1,4 @@
-"""ascendbench — the engine of the triton-ascend-bench benchmark.
+"""ascendbench — the engine of the triton-migration-bench benchmark.
 
 A security-hardened adversarial grading engine for GPU Triton → Ascend 910B
 kernel-port submissions: it severs an untrusted solution from the oracle/golden/

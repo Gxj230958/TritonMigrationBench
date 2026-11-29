@@ -30,7 +30,7 @@ const SCHEMA = {
 }
 
 function prompt(t) {
-  return `Diagnose a non-passing triton-ascend-bench task and, IF a known per-task lever applies, FIX it. Goal: get it to a GPU bit-exact PASS or honestly classify why not. WORK IN ${ROOT}.
+  return `Diagnose a non-passing triton-migration-bench task and, IF a known per-task lever applies, FIX it. Goal: get it to a GPU bit-exact PASS or honestly classify why not. WORK IN ${ROOT}.
 
 TASK: ${t.id} (${t.level}).
 

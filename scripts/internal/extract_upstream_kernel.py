@@ -153,7 +153,7 @@ Commit SHA: {commit_sha}
 File SHA-256: {file_sha}
 
 Extracted by tools/extract_kernel.py at Phase 1.1.
-Per v4.13 spec, this kernel.py is read-only and hash-verified by `tab` evaluator.
+Per v4.13 spec, this kernel.py is read-only and hash-verified by `tmb` evaluator.
 """
 '''
 
